@@ -85,6 +85,7 @@ export function AtlanticImperial() {
         </button>
         <ul className={`nav-links${menuOpen ? " open" : ""}`} id="navLinks">
           <li><a href="#about" onClick={closeMenu}>About</a></li>
+          <li><a href="#mall" onClick={closeMenu}>Atlantic Mall</a></li>
           <li><a href="#floorplans" onClick={closeMenu}>Floor Plans</a></li>
           <li><a href="#amenities" onClick={closeMenu}>Amenities</a></li>
           <li><a href="#specs" onClick={closeMenu}>Specs</a></li>
@@ -284,6 +285,75 @@ export function AtlanticImperial() {
         </div>
       </section>
 
+      <section id="mall" className="mall-section">
+        <div className="mall-hero">
+          <img src="/images/atlantic_front__view.jpeg" alt="Atlantic Mall contemporary commercial frontage" />
+          <div className="mall-hero-overlay" />
+          <div className="mall-hero-copy">
+            <p className="section-label">A New Destination for Business &amp; Lifestyle</p>
+            <h2>Atlantic <em>Mall</em></h2>
+            <p>Your Business. Your Brand. Your Future.</p>
+            <a href="#mall-spaces" className="btn-primary">Explore Commercial Spaces</a>
+          </div>
+        </div>
+        <div className="container mall-content">
+          <div className="mall-intro reveal">
+            <p className="section-label">Atlantic Mall · Gurunanak Chowk, Torwa</p>
+            <h2 className="section-title">Where Business Meets<br /><em>Opportunity</em></h2>
+            <div className="divider" />
+            <p className="section-body">Atlantic Mall combines contemporary infrastructure, ample parking space and seamless connectivity to surrounding residential areas. Designed for a variety of commercial needs, it offers opportunities for established and emerging businesses — from retail outlets to office spaces — in a premium, well-connected environment.</p>
+            <p className="section-body" style={{ marginTop: 16 }}>Surrounded by a residential locality, Railway Officers' residences and offices, green landscapes and a serene atmosphere, Atlantic offers businesses an address that speaks of success and prestige.</p>
+            <p className="section-body" style={{ marginTop: 16 }}>The project is planned with contemporary facades, flexible floor plans, dedicated parking, and lifestyle and business facilities including dining spaces, a gym/spa and leisure areas.</p>
+          </div>
+
+          <div id="mall-spaces" className="mall-spaces">
+            <div className="reveal">
+              <p className="section-label">Commercial Opportunities</p>
+              <h2 className="section-title">Spaces Available in the Mall<br /><em>For Your Business</em></h2>
+              <div className="divider" />
+              <p className="section-body">Explore the commercial formats featured in the Atlantic Imperial brochure. Contact the team for current availability, unit sizes and booking details.</p>
+            </div>
+            <div className="mall-space-grid reveal">
+              <article className="mall-space-card"><img src="/images/fitness.jpeg" alt="Luxury gym and fitness centre" /><div><h3>Luxury Gym &amp; Fitness Centre</h3><p>Dedicated space for fitness, wellness and training facilities.</p></div></article>
+              <article className="mall-space-card"><img src="/images/entrance_gate.jpg.jpeg" alt="Supermarket and retail frontage" /><div><h3>Supermarket</h3><p>Retail space for daily essentials and organised grocery shopping.</p></div></article>
+              <article className="mall-space-card"><img src="/images/banquet.jpeg" alt="Multiplex and entertainment venue" /><div><h3>Multiplex Theatres</h3><p>Commercial opportunity for cinema and entertainment operators.</p></div></article>
+              <article className="mall-space-card"><img src="/images/courtyard.jpg" alt="Lounge and club lifestyle space" /><div><h3>Lounge &amp; Clubs</h3><p>Social and leisure spaces for hospitality and nightlife concepts.</p></div></article>
+              <article className="mall-space-card"><img src="/images/banquet.jpeg" alt="Premium dining and restaurant space" /><div><h3>Premium Dining &amp; Restaurant</h3><p>Spaces for dining, cafés and food experiences.</p></div></article>
+              <article className="mall-space-card"><img src="/images/Front_View2.jpeg" alt="Premium office spaces" /><div><h3>Premium Office Spaces</h3><p>Flexible commercial environments for offices and professional services.</p></div></article>
+              <article className="mall-space-card"><img src="/images/front_view1.jpeg" alt="Premium showroom spaces" /><div><h3>Premium Showrooms</h3><p>Retail frontage for brands, boutiques and product showcases.</p></div></article>
+              <article className="mall-space-card"><img src="/images/kids_zone.jpeg" alt="Grocery and convenience retail" /><div><h3>Grocery Stores</h3><p>Convenient neighbourhood retail and grocery formats.</p></div></article>
+            </div>
+          </div>
+
+          <div className="mall-amenities reveal">
+            <div><p className="section-label">Amenities &amp; Design</p><h2 className="section-title">Designed for<br /><em>Everyday Business</em></h2></div>
+            <ul>
+              <li>Contemporary façade and flexible floor plans</li>
+              <li>Dedicated and ample parking facility</li>
+              <li>Food court and fine dining</li>
+              <li>Centralised air conditioning</li>
+              <li>Elevators and modern washrooms</li>
+              <li>Wide corridors and spacious common areas</li>
+              <li>24×7 CCTV surveillance and fire safety systems</li>
+              <li>Power backup</li>
+              <li>Dedicated loading and unloading zone</li>
+              <li>Beautifully landscaped common areas</li>
+              <li>Wheelchair accessibility</li>
+              <li>Dedicated customer convenience facilities</li>
+              <li>Lifestyle and business facilities including gym/spa and leisure areas</li>
+            </ul>
+          </div>
+
+          <div className="mall-brochure reveal">
+            <div><p className="section-label">Project Brochure</p><h2 className="section-title">Explore the Mall<br /><em>In Detail</em></h2><p className="section-body">View the project brochure for the commercial floor plans, space layouts, amenities, location map and booking information.</p></div>
+            <div className="mall-brochure-actions">
+              <a className="btn-primary" href="/brochure/atlantic-imperial-brochure.pdf" target="_blank" rel="noopener noreferrer">View Mall Brochure ↗</a>
+              <a className="btn-outline mall-download" href="/brochure/atlantic-imperial-brochure.pdf" download="Atlantic-Imperial-Commercial-Brochure.pdf">Download Brochure ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="specs">
         <div className="container">
           <div className="specs-header reveal">
@@ -377,7 +447,7 @@ export function AtlanticImperial() {
           <div className="footer-logo"><span>Atlantic</span> Imperial</div>
           <p className="footer-tagline">Step into your dream community</p>
           <ul className="footer-nav">
-            <li><a href="#about">About</a></li><li><a href="#floorplans">Floor Plans</a></li><li><a href="#amenities">Amenities</a></li>
+            <li><a href="#about">About</a></li><li><a href="#mall">Atlantic Mall</a></li><li><a href="#floorplans">Floor Plans</a></li><li><a href="#amenities">Amenities</a></li>
             <li><a href="#specs">Specifications</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li>
           </ul>
           <div className="footer-sep" />
