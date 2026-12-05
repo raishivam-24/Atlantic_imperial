@@ -7,8 +7,7 @@ export function AtlanticImperial() {
   const [activeViews, setActiveViews] = useState<Record<string, "2d" | "3d">>({ "4bhk": "2d", "3bhk": "2d", "2bhk": "2d" });
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
-  const [formValues, setFormValues] = useState({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
+    const [formValues, setFormValues] = useState({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -61,11 +60,17 @@ export function AtlanticImperial() {
   const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!formValues.name.trim() || !formValues.phone.trim()) return;
-    setFormState("sending");
-    window.setTimeout(() => {
-      setFormState("sent");
-      setFormValues({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
-    }, 1200);
+    const enquiry = [
+      "Atlantic Imperial Website Enquiry",
+      `Name: ${formValues.name.trim()}`,
+      `Phone: ${formValues.phone.trim()}`,
+      `Email: ${formValues.email.trim() || "Not provided"}`,
+      `Unit: ${formValues.unit || "Not selected"}`,
+      `Preferred visit date: ${formValues.visit || "Not selected"}`,
+      `Message: ${formValues.message.trim() || "None"}`,
+    ].join("\\n");
+    const whatsappUrl = `https://wa.me/918827771847?text=${encodeURIComponent(enquiry)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -360,7 +365,7 @@ export function AtlanticImperial() {
                   <div className="form-group"><label htmlFor="fvisit">Preferred Visit Date</label><input type="date" id="fvisit" value={formValues.visit} onChange={(event) => setFormValues({ ...formValues, visit: event.target.value })} /></div>
                 </div>
                 <div className="form-group"><label htmlFor="fmsg">Message (Optional)</label><textarea id="fmsg" placeholder="Any specific requirements or questions..." value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></div>
-                <button type="submit" className={`btn-submit${formState === "sent" ? " success" : ""}`} id="submitBtn" disabled={formState !== "idle"}>{formState === "sending" ? "Sending…" : formState === "sent" ? "✓ Enquiry Sent — We will contact you shortly!" : "Send Enquiry →"}</button>
+                <button type="submit" className="btn-submit" id="submitBtn">Send Enquiry via WhatsApp →</button>
               </form>
             </div>
           </div>
