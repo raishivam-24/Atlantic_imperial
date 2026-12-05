@@ -95,7 +95,7 @@ export function AtlanticImperial() {
       </nav>
 
       <section id="hero">
-        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/atlantic-imperial-hero.webp\')" }} />
+        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/hero.jpg\')" }} />
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="hero-eyebrow">Diwan Construction · A Vidhani Group Venture</p>
@@ -124,7 +124,7 @@ export function AtlanticImperial() {
           <div className="about-grid">
             <div className="about-img-col reveal-left">
               <div className="about-img-wrap">
-                <img src="/images/director-portrait.webp" alt="Director of the Vidhani Group" className="about-img-main" />
+                <img src="/images/director.jpg" alt="Director of the Vidhani Group" className="about-img-main" />
                 <div className="about-floater"><div className="f-label">A Vidhani Group Venture</div><div className="f-val">Bilaspur</div></div>
                 <div className="about-badge"><span className="about-badge-num">Since</span><span className="about-badge-label">Legacy</span></div>
               </div>
