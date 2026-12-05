@@ -287,7 +287,7 @@ export function AtlanticImperial() {
 
       <section id="mall" className="mall-section">
         <div className="mall-hero">
-          <img src="/images/mall/mall-04.jpeg" alt="Atlantic Mall contemporary commercial frontage" />
+          <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.10.jpeg" alt="Atlantic Mall contemporary commercial frontage" />
           <div className="mall-hero-overlay" />
           <div className="mall-hero-copy">
             <p className="section-label">A New Destination for Business &amp; Lifestyle</p>
@@ -314,21 +314,21 @@ export function AtlanticImperial() {
               <p className="section-body">Explore the commercial formats featured in the Atlantic Imperial brochure. Contact the team for current availability, unit sizes and booking details.</p>
             </div>
             <div className="mall-space-grid reveal">
-              <article className="mall-space-card"><img src="/images/mall/mall-13.jpeg" alt="Luxury gym and fitness centre" /><div><h3>Luxury Gym &amp; Fitness Centre</h3><p>Dedicated space for fitness, wellness and training facilities.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-08.jpeg" alt="Supermarket and retail frontage" /><div><h3>Supermarket</h3><p>Retail space for daily essentials and organised grocery shopping.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-01.jpeg" alt="Multiplex and entertainment venue" /><div><h3>Multiplex Theatres</h3><p>Commercial opportunity for cinema and entertainment operators.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-10.jpeg" alt="Lounge and club lifestyle space" /><div><h3>Lounge &amp; Clubs</h3><p>Social and leisure spaces for hospitality and nightlife concepts.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-09.jpeg" alt="Premium dining and restaurant space" /><div><h3>Premium Dining &amp; Restaurant</h3><p>Spaces for dining, cafés and food experiences.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-04.jpeg" alt="Premium office spaces" /><div><h3>Premium Office Spaces</h3><p>Flexible commercial environments for offices and professional services.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-02.jpeg" alt="Premium showroom spaces" /><div><h3>Premium Showrooms</h3><p>Retail frontage for brands, boutiques and product showcases.</p></div></article>
-              <article className="mall-space-card"><img src="/images/mall/mall-11.jpeg" alt="Grocery and convenience retail" /><div><h3>Grocery Stores</h3><p>Convenient neighbourhood retail and grocery formats.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.14.jpeg" alt="Luxury gym and fitness centre" /><div><h3>Luxury Gym &amp; Fitness Centre</h3><p>Dedicated space for fitness, wellness and training facilities.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.11 (1).jpeg" alt="Supermarket and retail frontage" /><div><h3>Supermarket</h3><p>Retail space for daily essentials and organised grocery shopping.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.08.jpeg" alt="Multiplex and entertainment venue" /><div><h3>Multiplex Theatres</h3><p>Commercial opportunity for cinema and entertainment operators.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.12 (1).jpeg" alt="Lounge and club lifestyle space" /><div><h3>Lounge &amp; Clubs</h3><p>Social and leisure spaces for hospitality and nightlife concepts.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.12.jpeg" alt="Premium dining and restaurant space" /><div><h3>Premium Dining &amp; Restaurant</h3><p>Spaces for dining, cafés and food experiences.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.10.jpeg" alt="Premium office spaces" /><div><h3>Premium Office Spaces</h3><p>Flexible commercial environments for offices and professional services.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.09.jpeg" alt="Premium showroom spaces" /><div><h3>Premium Showrooms</h3><p>Retail frontage for brands, boutiques and product showcases.</p></div></article>
+              <article className="mall-space-card"><img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.13.jpeg" alt="Grocery and convenience retail" /><div><h3>Grocery Stores</h3><p>Convenient neighbourhood retail and grocery formats.</p></div></article>
             </div>
             <div className="mall-image-gallery reveal" aria-label="Atlantic Mall image gallery">
-              <img src="/images/mall/mall-03.jpeg" alt="Premium mall retail corridor" />
-              <img src="/images/mall/mall-05.jpeg" alt="Mall shopping gallery" />
-              <img src="/images/mall/mall-06.jpeg" alt="Supermarket produce section" />
-              <img src="/images/mall/mall-07.jpeg" alt="Mall interior and common area" />
-              <img src="/images/mall/mall-12.jpeg" alt="Premium lounge interior" />
+              <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.09 (1).jpeg" alt="Premium mall retail corridor" />
+              <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.10 (1).jpeg" alt="Mall shopping gallery" />
+              <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.10 (2).jpeg" alt="Supermarket produce section" />
+              <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.11.jpeg" alt="Mall interior and common area" />
+              <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.13 (1).jpeg" alt="Premium lounge interior" />
             </div>
           </div>
 
