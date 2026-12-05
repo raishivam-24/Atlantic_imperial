@@ -89,11 +89,11 @@ export function AtlanticImperial() {
       </nav>
 
       <section id="hero">
-        <div className="hero-bg" style={{ backgroundImage: "url('/images/entrance_gate.jpg.jpeg')" }} />
+        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/entrance_gate.jpg.jpeg\')" }} />
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="hero-eyebrow">Diwan Construction · A Vidhani Group Venture</p>
-          <h1 className="hero-title"><span className="hero-title-italic">Atlantic</span>Imperial</h1>
+          <h1 className="hero-title"><span className="hero-title-italic">Atlantic</span>{" "}Imperial</h1>
           <p className="hero-subtitle">Imperial Towers · Torwa, Bilaspur</p>
           <p className="hero-tagline">Step into your dream community</p>
           <div className="hero-actions">
@@ -177,7 +177,7 @@ export function AtlanticImperial() {
             <button type="button" className={`fp-tab${activePlan === "2bhk" ? " active" : ""}`} onClick={() => setActivePlan("2bhk")} role="tab" aria-selected={activePlan === "2bhk"}>2 BHK</button>
           </div>
 
-          <div className="fp-panel active" id="tab-4bhk" role="tabpanel" hidden={activePlan !== "4bhk"}>
+          <div className={`fp-panel${activePlan === "4bhk" ? " active" : ""}`} id="tab-4bhk" role="tabpanel" hidden={activePlan !== "4bhk"}>
             <div className="fp-img-wrap">
               <div className="view-switch">
                 <button type="button" className={`view-btn${activeViews["4bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("4bhk", "2d")}>2D View</button>
@@ -197,7 +197,7 @@ export function AtlanticImperial() {
             </div>
           </div>
 
-          <div className="fp-panel active" id="tab-3bhk" role="tabpanel" hidden={activePlan !== "3bhk"}>
+          <div className={`fp-panel${activePlan === "3bhk" ? " active" : ""}`} id="tab-3bhk" role="tabpanel" hidden={activePlan !== "3bhk"}>
             <div className="fp-img-wrap">
               <div className="view-switch">
                 <button type="button" className={`view-btn${activeViews["3bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("3bhk", "2d")}>2D View</button>
@@ -217,7 +217,7 @@ export function AtlanticImperial() {
             </div>
           </div>
 
-          <div className="fp-panel active" id="tab-2bhk" role="tabpanel" hidden={activePlan !== "2bhk"}>
+          <div className={`fp-panel${activePlan === "2bhk" ? " active" : ""}`} id="tab-2bhk" role="tabpanel" hidden={activePlan !== "2bhk"}>
             <div className="fp-img-wrap">
               <div className="view-switch">
                 <button type="button" className={`view-btn${activeViews["2bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("2bhk", "2d")}>2D View</button>
