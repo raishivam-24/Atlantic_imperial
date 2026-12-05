@@ -95,7 +95,7 @@ export function AtlanticImperial() {
       </nav>
 
       <section id="hero">
-        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/entrance_gate.jpg.jpeg\')" }} />
+        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/atlantic-imperial-hero.webp\')" }} />
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="hero-eyebrow">Diwan Construction · A Vidhani Group Venture</p>
@@ -124,18 +124,19 @@ export function AtlanticImperial() {
           <div className="about-grid">
             <div className="about-img-col reveal-left">
               <div className="about-img-wrap">
-                <img src="/images/front_view1.jpeg" alt="Atlantic Imperial Front View" className="about-img-main" />
-                <div className="about-floater"><div className="f-label">RERA Registered</div><div className="f-val">Approved</div></div>
-                <div className="about-badge"><span className="about-badge-num">G+10</span><span className="about-badge-label">Floors</span></div>
+                <img src="/images/director-portrait.webp" alt="Director of the Vidhani Group" className="about-img-main" />
+                <div className="about-floater"><div className="f-label">A Vidhani Group Venture</div><div className="f-val">Bilaspur</div></div>
+                <div className="about-badge"><span className="about-badge-num">Since</span><span className="about-badge-label">Legacy</span></div>
               </div>
             </div>
             <div className="about-text-col reveal-right">
-              <p className="section-label">About the Project</p>
-              <h2 className="section-title">Privileged Lifestyle,<br /><em>Perfect Setup</em></h2>
+              <p className="section-label">About Vidhani Group</p>
+              <h2 className="section-title">A Legacy of Enterprise,<br /><em>A Vision for Bilaspur</em></h2>
               <div className="divider" />
-              <p className="section-body">Come home to your dream community and bloom in the new era of luxury living. Atlantic Imperial is located in the most exclusive locality, Torwa, Bilaspur — with excellent connectivity to vibrant work & lifestyle experiences, almost everything you need is just minutes away.</p>
-              <p className="section-body" style={{ marginTop: 16 }}>A spectacular gated community offering elegant 2, 3 &amp; 4 BHK residences, premium amenities, and plentiful leisure — right from grand entrances to beautifully landscaped areas.</p>
-              <p className="about-highlight">A perfect blend of Luxury &amp; Lifestyle — an amalgamation of Peace &amp; Prosperity.</p>
+              <p className="section-body">The Vidhani Group is one of Bilaspur’s renowned and pioneering business families, with a diverse presence across multiple businesses. Building on this entrepreneurial legacy, the group now brings its vision to real estate with Atlantic Imperial.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>Introduced as Bilaspur’s first mixed-development commercial-cum-residential project, Atlantic Imperial brings together the tallest and most luxurious lifestyle apartments at Imperial Towers with the connected Atlantic Mall — a destination for business, shopping and everyday experiences.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>Located at Guru Nanak Chowk, Torwa, in the heart of Bilaspur, the project combines premium residential living with connected commercial opportunities. Its residential offering includes thoughtfully designed 2, 3 and 4 BHK homes alongside lifestyle amenities.</p>
+              <p className="about-highlight">Atlantic Imperial — bringing business, lifestyle and modern living together in the heart of Bilaspur.</p>
               <a href="#contact" className="btn-primary">Schedule a Visit</a>
             </div>
           </div>
