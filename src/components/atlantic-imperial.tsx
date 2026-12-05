@@ -287,7 +287,7 @@ export function AtlanticImperial() {
 
       <section id="mall" className="mall-section">
         <div className="mall-hero">
-          <img src="/images/mall/WhatsApp Image 2026-12-05 at 23.16.10.jpeg" alt="Atlantic Mall contemporary commercial frontage" />
+          <img src="/images/mall/Atlantic Imperial Luxury Mall at Dusk.png" alt="Atlantic Imperial Mall front elevation at dusk" />
           <div className="mall-hero-overlay" />
           <div className="mall-hero-copy">
             <p className="section-label">A New Destination for Business &amp; Lifestyle</p>
