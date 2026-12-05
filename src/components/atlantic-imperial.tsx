@@ -1,0 +1,398 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export function AtlanticImperial() {
+  const [activePlan, setActivePlan] = useState("4bhk");
+  const [activeViews, setActiveViews] = useState<Record<string, "2d" | "3d">>({ "4bhk": "2d", "3bhk": "2d", "2bhk": "2d" });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
+  const [formValues, setFormValues] = useState({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
+
+  useEffect(() => {
+    const navbar = document.getElementById("navbar");
+    const updateNavbar = () => navbar?.classList.toggle("scrolled", window.scrollY > 60);
+    const updateActiveLink = () => {
+      let current = "";
+      document.querySelectorAll<HTMLElement>("section[id]").forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 140) current = section.id;
+      });
+      document.querySelectorAll<HTMLAnchorElement>(".nav-links a").forEach((anchor) => {
+        anchor.style.color = anchor.getAttribute("href") === "#" + current
+          ? (navbar?.classList.contains("scrolled") ? "var(--green)" : "var(--gold-light)") : "";
+      });
+    };
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+    window.addEventListener("scroll", updateActiveLink, { passive: true });
+    updateNavbar();
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.10, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach((el) => revealObserver.observe(el));
+    const floatingCta = document.querySelector<HTMLElement>(".floating-cta");
+    const contactSection = document.getElementById("contact");
+    const ctaObserver = floatingCta && contactSection ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        floatingCta.style.opacity = entry.isIntersecting ? "0" : "1";
+        floatingCta.style.pointerEvents = entry.isIntersecting ? "none" : "auto";
+      });
+    }, { threshold: 0.2 }) : null;
+    if (ctaObserver && contactSection) ctaObserver.observe(contactSection);
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightboxImage(null); };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", updateNavbar);
+      window.removeEventListener("scroll", updateActiveLink);
+      revealObserver.disconnect();
+      ctaObserver?.disconnect();
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const closeMenu = () => { setMenuOpen(false); document.body.style.overflow = ""; };
+  const toggleMenu = () => setMenuOpen((open) => {
+    document.body.style.overflow = open ? "" : "hidden";
+    return !open;
+  });
+  const switchView = (flat: string, view: "2d" | "3d") => setActiveViews((current) => ({ ...current, [flat]: view }));
+  const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!formValues.name.trim() || !formValues.phone.trim()) return;
+    setFormState("sending");
+    window.setTimeout(() => {
+      setFormState("sent");
+      setFormValues({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
+    }, 1200);
+  };
+
+  return (
+    <>
+      <nav id="navbar">
+        <div className="nav-logo">
+          <span className="brand-main">Atlantic</span>
+          <span className="brand-sub">Imperial · Diwan Construction</span>
+        </div>
+        <button type="button" className="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded={menuOpen} onClick={toggleMenu}>
+          <span></span><span></span><span></span>
+        </button>
+        <ul className={`nav-links${menuOpen ? " open" : ""}`} id="navLinks">
+          <li><a href="#about" onClick={closeMenu}>About</a></li>
+          <li><a href="#floorplans" onClick={closeMenu}>Floor Plans</a></li>
+          <li><a href="#amenities" onClick={closeMenu}>Amenities</a></li>
+          <li><a href="#specs" onClick={closeMenu}>Specs</a></li>
+          <li><a href="#location" onClick={closeMenu}>Location</a></li>
+          <li><a href="#contact" className="nav-cta" onClick={closeMenu}>Enquire Now</a></li>
+        </ul>
+      </nav>
+
+      <section id="hero">
+        <div className="hero-bg" style={{ backgroundImage: "url(\'/images/entrance_gate.jpg.jpeg\')" }} />
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <p className="hero-eyebrow">Diwan Construction · A Vidhani Group Venture</p>
+          <h1 className="hero-title"><span className="hero-title-italic">Atlantic</span>{" "}Imperial</h1>
+          <p className="hero-subtitle">Imperial Towers · Torwa, Bilaspur</p>
+          <p className="hero-tagline">Step into your dream community</p>
+          <div className="hero-actions">
+            <a href="#floorplans" className="btn-primary">Explore Homes</a>
+            <a href="#contact" className="btn-outline">Book a Site Visit</a>
+            <a href="/brochure/atlantic-imperial-brochure.pdf" className="btn-outline" target="_blank" rel="noopener">View Brochure</a>
+            <a href="/brochure/atlantic-imperial-brochure.pdf" className="btn-outline" download="Atlantic_Imperial_Brochure.pdf">⬇ Download Brochure</a>
+          </div>
+        </div>
+        <div className="hero-stats">
+          <div className="hero-stat"><div className="hero-stat-num">2/3/4</div><div className="hero-stat-label">BHK Options</div></div>
+          <div className="hero-stat-divider" />
+          <div className="hero-stat"><div className="hero-stat-num">30+</div><div className="hero-stat-label">Amenities</div></div>
+          <div className="hero-stat-divider" />
+          <div className="hero-stat"><div className="hero-stat-num">G+10</div><div className="hero-stat-label">Floors</div></div>
+        </div>
+        <div className="hero-scroll"><div className="scroll-line" /><span>Scroll</span></div>
+      </section>
+
+      <section id="about">
+        <div className="container">
+          <div className="about-grid">
+            <div className="about-img-col reveal-left">
+              <div className="about-img-wrap">
+                <img src="/images/front_view1.jpeg" alt="Atlantic Imperial Front View" className="about-img-main" />
+                <div className="about-floater"><div className="f-label">RERA Registered</div><div className="f-val">Approved</div></div>
+                <div className="about-badge"><span className="about-badge-num">G+10</span><span className="about-badge-label">Floors</span></div>
+              </div>
+            </div>
+            <div className="about-text-col reveal-right">
+              <p className="section-label">About the Project</p>
+              <h2 className="section-title">Privileged Lifestyle,<br /><em>Perfect Setup</em></h2>
+              <div className="divider" />
+              <p className="section-body">Come home to your dream community and bloom in the new era of luxury living. Atlantic Imperial is located in the most exclusive locality, Torwa, Bilaspur — with excellent connectivity to vibrant work & lifestyle experiences, almost everything you need is just minutes away.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>A spectacular gated community offering elegant 2, 3 &amp; 4 BHK residences, premium amenities, and plentiful leisure — right from grand entrances to beautifully landscaped areas.</p>
+              <p className="about-highlight">A perfect blend of Luxury &amp; Lifestyle — an amalgamation of Peace &amp; Prosperity.</p>
+              <a href="#contact" className="btn-primary">Schedule a Visit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="split-section reveal">
+        <div className="split-img"><img src="/images/Front_View2.jpeg" alt="Atlantic Imperial Aerial View" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
+        <div className="split-content dark">
+          <p className="section-label">The Vision</p>
+          <h2 className="section-title" style={{ color: "white" }}>A Location That<br /><em style={{ color: "var(--gold-light)" }}>Radiates Prestige</em></h2>
+          <div className="divider" />
+          <p className="section-body" style={{ color: "rgba(255,255,255,0.72)" }}>Diwan Construction has always dreamed of a paradise where existence is meaningful and positive. Atlantic Imperial is a place where you experience an amalgamation of Peace &amp; Prosperity.</p>
+          <p className="section-body" style={{ color: "rgba(255,255,255,0.72)", marginTop: 16 }}>Connected with a flowing river, mountain ranges, and picturesque surroundings — the area offers all types of urban comfort alongside natural beauty, making it an ideal choice for investment and living.</p>
+          <div className="vision-tags"><span>RERA: PCGRERA200923001676</span><span>Bilaspur, Chhattisgarh</span></div>
+        </div>
+      </div>
+
+      <div className="gallery-section">
+        <div className="gallery-strip">
+          <div className="g-item g-item-large" onClick={() => setLightboxImage("/images/atlantic_front__view.jpeg")}>
+            <img src="/images/atlantic_front__view.jpeg" alt="Atlantic Imperial Front View" />
+            <div className="g-overlay"><span>Front View</span></div>
+          </div>
+          <div className="g-item" onClick={() => setLightboxImage("/images/courtyard.jpg")}>
+            <img src="/images/courtyard.jpg" alt="Courtyard" /><div className="g-overlay"><span>Courtyard</span></div>
+          </div>
+          <div className="g-item" onClick={() => setLightboxImage("/images/swimming_pool.jpeg")}>
+            <img src="/images/swimming_pool.jpeg" alt="Swimming Pool" /><div className="g-overlay"><span>Swimming Pool</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section id="floorplans">
+        <div className="container">
+          <div className="reveal">
+            <p className="section-label">Floor Plans</p>
+            <h2 className="section-title">Thoughtfully Designed<br /><em>Living Spaces</em></h2>
+            <div className="divider" />
+            <p className="section-body" style={{ marginBottom: 48 }}>Choose from our range of 2, 3 &amp; 4 BHK residences — each designed with your happiness in mind.</p>
+          </div>
+          <div className="fp-tabs" role="tablist">
+            <button type="button" className={`fp-tab${activePlan === "4bhk" ? " active" : ""}`} onClick={() => setActivePlan("4bhk")} role="tab" aria-selected={activePlan === "4bhk"}>4 BHK</button>
+            <button type="button" className={`fp-tab${activePlan === "3bhk" ? " active" : ""}`} onClick={() => setActivePlan("3bhk")} role="tab" aria-selected={activePlan === "3bhk"}>3 BHK</button>
+            <button type="button" className={`fp-tab${activePlan === "2bhk" ? " active" : ""}`} onClick={() => setActivePlan("2bhk")} role="tab" aria-selected={activePlan === "2bhk"}>2 BHK</button>
+          </div>
+
+          <div className={`fp-panel${activePlan === "4bhk" ? " active" : ""}`} id="tab-4bhk" role="tabpanel" hidden={activePlan !== "4bhk"}>
+            <div className="fp-img-wrap">
+              <div className="view-switch">
+                <button type="button" className={`view-btn${activeViews["4bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("4bhk", "2d")}>2D View</button>
+                <button type="button" className={`view-btn${activeViews["4bhk"] === "3d" ? " active" : ""}`} onClick={() => switchView("4bhk", "3d")}>3D View</button>
+              </div>
+              <img src="/images/4bhk.png" id="4bhk-2d" className={`plan-view${activeViews["4bhk"] === "2d" ? " active-plan" : ""}`} alt="4 BHK 2D" />
+              <img src="/images/4bhk.png" id="4bhk-3d" className={`plan-view${activeViews["4bhk"] === "3d" ? " active-plan" : ""}`} alt="4 BHK 3D" />
+            </div>
+            <div className="fp-info">
+              <div className="fp-name">4 BHK Flat</div>
+              <div className="fp-desc">Block B · North Facing Entry · Flat No. 101/201/301/401/501/601/701/801</div>
+              <div className="fp-specs"><div className="fp-spec-item"><div className="sp-label">Built-up Area</div><div className="sp-val">1436.4 <span className="sp-unit">Sq.ft</span></div></div><div className="fp-spec-item"><div className="sp-label">S/B Area</div><div className="sp-val">1925 <span className="sp-unit">Sq.ft</span></div></div></div>
+              <div className="fp-rooms">
+                <span className="fp-room-tag">3 Bed Rooms</span><span className="fp-room-tag">1 Puja Room</span><span className="fp-room-tag">Hall 12'×24'</span><span className="fp-room-tag">Kitchen 8'9"×11'3"</span><span className="fp-room-tag">3 Balconies (5' wide)</span><span className="fp-room-tag">Dress Room 7.5"×7'0"</span><span className="fp-room-tag">2 Toilets</span><span className="fp-room-tag">Utility 5' wide</span>
+              </div>
+              <a href="#contact" className="btn-primary">Enquire About This Unit</a>
+            </div>
+          </div>
+
+          <div className={`fp-panel${activePlan === "3bhk" ? " active" : ""}`} id="tab-3bhk" role="tabpanel" hidden={activePlan !== "3bhk"}>
+            <div className="fp-img-wrap">
+              <div className="view-switch">
+                <button type="button" className={`view-btn${activeViews["3bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("3bhk", "2d")}>2D View</button>
+                <button type="button" className={`view-btn${activeViews["3bhk"] === "3d" ? " active" : ""}`} onClick={() => switchView("3bhk", "3d")}>3D View</button>
+              </div>
+              <img src="/images/3bhk.png" id="3bhk-2d" className={`plan-view${activeViews["3bhk"] === "2d" ? " active-plan" : ""}`} alt="3 BHK 2D" />
+              <img src="/images/3bhk.png" id="3bhk-3d" className={`plan-view${activeViews["3bhk"] === "3d" ? " active-plan" : ""}`} alt="3 BHK 3D" />
+            </div>
+            <div className="fp-info">
+              <div className="fp-name">3 BHK Flat</div>
+              <div className="fp-desc">Block B · North Facing Entry · Flat No. 102/202/302/402/502/602/702/802</div>
+              <div className="fp-specs"><div className="fp-spec-item"><div className="sp-label">Built-up Area</div><div className="sp-val">1230 <span className="sp-unit">Sq.ft</span></div></div><div className="fp-spec-item"><div className="sp-label">S/B Area</div><div className="sp-val">1750 <span className="sp-unit">Sq.ft</span></div></div></div>
+              <div className="fp-rooms">
+                <span className="fp-room-tag">2 Bed Rooms</span><span className="fp-room-tag">1 Puja Room</span><span className="fp-room-tag">Hall 12'×24'</span><span className="fp-room-tag">Kitchen 8'9"×11'3"</span><span className="fp-room-tag">Dress Room 6'9"×8'0"</span><span className="fp-room-tag">2 Balconies (5' wide)</span><span className="fp-room-tag">Utility 5' wide</span>
+              </div>
+              <a href="#contact" className="btn-primary">Enquire About This Unit</a>
+            </div>
+          </div>
+
+          <div className={`fp-panel${activePlan === "2bhk" ? " active" : ""}`} id="tab-2bhk" role="tabpanel" hidden={activePlan !== "2bhk"}>
+            <div className="fp-img-wrap">
+              <div className="view-switch">
+                <button type="button" className={`view-btn${activeViews["2bhk"] === "2d" ? " active" : ""}`} onClick={() => switchView("2bhk", "2d")}>2D View</button>
+                <button type="button" className={`view-btn${activeViews["2bhk"] === "3d" ? " active" : ""}`} onClick={() => switchView("2bhk", "3d")}>3D View</button>
+              </div>
+              <img src="/images/2bhk.png" id="2bhk-2d" className={`plan-view${activeViews["2bhk"] === "2d" ? " active-plan" : ""}`} alt="2 BHK 2D" />
+              <img src="/images/2bhk.png" id="2bhk-3d" className={`plan-view${activeViews["2bhk"] === "3d" ? " active-plan" : ""}`} alt="2 BHK 3D" />
+            </div>
+            <div className="fp-info">
+              <div className="fp-name">2 BHK Flat</div>
+              <div className="fp-desc">Block B · North Facing Entry · Flat No. 104/204/304/404/504/604/704/804</div>
+              <div className="fp-specs"><div className="fp-spec-item"><div className="sp-label">Built-up Area</div><div className="sp-val">972.4 <span className="sp-unit">Sq.ft</span></div></div><div className="fp-spec-item"><div className="sp-label">S/B Area</div><div className="sp-val">1395 <span className="sp-unit">Sq.ft</span></div></div></div>
+              <div className="fp-rooms">
+                <span className="fp-room-tag">2 Bed Rooms</span><span className="fp-room-tag">1 Puja Room</span><span className="fp-room-tag">Hall 12'×24'</span><span className="fp-room-tag">Kitchen 8'9"×11'3"</span><span className="fp-room-tag">Balcony 5'0"</span><span className="fp-room-tag">Utility 5'6" wide</span><span className="fp-room-tag">Toilet 4'6"×8'</span>
+              </div>
+              <a href="#contact" className="btn-primary">Enquire About This Unit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="amenities">
+        <div className="container">
+          <div className="reveal">
+            <p className="section-label">World-Class Amenities</p>
+            <h2 className="section-title" style={{ color: "white" }}>An Address With<br /><em style={{ color: "var(--gold-light)" }}>Extreme Comfort</em></h2>
+            <div className="divider" style={{ background: "linear-gradient(90deg,var(--gold-light),transparent)" }} />
+            <p className="amenities-intro">Diwan Construction is dedicated to providing you with the highest quality services — finest amenities from top-notch brands with impeccable facilities unrivaled in class and quality.</p>
+          </div>
+          <div className="amenities-img-grid reveal">
+            <div className="am-img am-img-tall"><img src="/images/courtyard.jpg" alt="Lush Green Courtyard" /><div className="am-label">Lush Green Courtyard</div></div>
+            <div className="am-img"><img src="/images/swimming_pool.jpeg" alt="Swimming Pool" /><div className="am-label">Swimming Pool</div></div>
+            <div className="am-img"><img src="/images/banquet.jpeg" alt="Majestic Banquet" /><div className="am-label">Majestic Banquet</div></div>
+            <div className="am-img"><img src="/images/fitness.jpeg" alt="Fitness Center" /><div className="am-label">Fitness Center</div></div>
+            <div className="am-img"><img src="/images/kids_zone.jpeg" alt="Kids Game Zone" /><div className="am-label">Kids Game Zone</div></div>
+          </div>
+          <div className="amenities-list reveal">
+            <div className="am-item"><div className="am-icon">🚪</div><div className="am-text">Lavish Entrance Gate</div></div>
+            <div className="am-item"><div className="am-icon">📹</div><div className="am-text">CCTV Surveillance</div></div>
+            <div className="am-item"><div className="am-icon">🎮</div><div className="am-text">Indoor Game Room</div></div>
+            <div className="am-item"><div className="am-icon">🌲</div><div className="am-text">Landscaped Park</div></div>
+            <div className="am-item"><div className="am-icon">✅</div><div className="am-text">Vastu Compliant</div></div>
+            <div className="am-item"><div className="am-icon">🛡️</div><div className="am-text">24/7 Security</div></div>
+            <div className="am-item"><div className="am-icon">🔒</div><div className="am-text">Smart Locks</div></div>
+            <div className="am-item"><div className="am-icon">🛝</div><div className="am-text">Kids Play Area</div></div>
+            <div className="am-item"><div className="am-icon">⚡</div><div className="am-text">Power Backup</div></div>
+            <div className="am-item"><div className="am-icon">🌿</div><div className="am-text">Terrace Gazebo</div></div>
+            <div className="am-item"><div className="am-icon">🏃</div><div className="am-text">Jogging Track</div></div>
+            <div className="am-item"><div className="am-icon">🍖</div><div className="am-text">Terrace Barbeque</div></div>
+            <div className="am-item"><div className="am-icon">🔔</div><div className="am-text">Video Door Bell</div></div>
+            <div className="am-item"><div className="am-icon">🧱</div><div className="am-text">Paver Block Pathways</div></div>
+            <div className="am-item"><div className="am-icon">🎬</div><div className="am-text">Open Air Theater</div></div>
+            <div className="am-item"><div className="am-icon">☀️</div><div className="am-text">Sunlit Open Spaces</div></div>
+            <div className="am-item"><div className="am-icon">🏛️</div><div className="am-text">Community Hall</div></div>
+            <div className="am-item"><div className="am-icon">🎊</div><div className="am-text">Party Lawn</div></div>
+            <div className="am-item"><div className="am-icon">🏊</div><div className="am-text">Swimming Pool</div></div>
+            <div className="am-item"><div className="am-icon">💪</div><div className="am-text">Gym Equipment</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="specs">
+        <div className="container">
+          <div className="specs-header reveal">
+            <div><p className="section-label">Specifications</p><h2 className="section-title">Built with<br /><em>Excellence</em></h2><div className="divider" /></div>
+            <div className="specs-header-body"><p className="section-body">Only the best material specifications, premium quality brands and superior craftsmanship to ensure a stellar home for you and your family.</p></div>
+          </div>
+          <div className="specs-grid reveal">
+            <div className="spec-card"><div className="spec-icon">🏗️</div><h4>Structure</h4><ul><li>Seismic Zone II compliant structure</li><li>Anti-termite treatment throughout</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🚿</div><h4>Plumbing</h4><ul><li>All plumbing lines pressure tested</li><li>CPVC/PPPR of reputed make</li><li>PVC sewer lines</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">⚡</div><h4>Electrical</h4><ul><li>TV points in living room & bedroom</li><li>Branded modular switches – Schneider</li><li>Fire-resistant wires (Finolex/Anchor)</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🪟</div><h4>Windows</h4><ul><li>3-track aluminium powder-coated / UPVC</li><li>Aluminium powder-coated ventilators</li><li>Translucent glass in toilets</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🚪</div><h4>Doors</h4><ul><li>Designer main doors</li><li>Flush doors as per ISI standard</li><li>Aluminium / UPVC sliding door</li><li>Mosquito mesh for windows</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🪵</div><h4>Flooring</h4><ul><li>Vitrified / ceramic tiles in living & bedrooms</li><li>Ceramic tiles for balconies & kitchen</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🧱</div><h4>Plastering</h4><ul><li>All internal walls smoothly plastered</li><li>Interior — internal putty finish</li><li>Exterior — external emulsion paint</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🛁</div><h4>Bathrooms</h4><ul><li>Glazed / ceramic dado up to 7 ft height</li><li>Hindware / equivalent WHB & EWC</li><li>Designer Jaquar / equivalent CP fittings</li><li>Hot cold water mixer for shower</li></ul></div>
+            <div className="spec-card"><div className="spec-icon">🍳</div><h4>Kitchen &amp; Lift</h4><ul><li>Granite kitchen platform with SS sink</li><li>Glazed tiles 2" above platform</li><li>Lift with ARD</li><li>Ample car & 2-wheeler parking</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="location">
+        <div className="container">
+          <div className="reveal">
+            <p className="section-label">Location</p><h2 className="section-title">Seamless<br /><em>Connectivity</em></h2><div className="divider" />
+            <p className="section-body" style={{ marginBottom: 60 }}>Located near Gurunanak Chowk, Torwa — an affluent and private district of Bilaspur providing a variety of business and recreational opportunities.</p>
+          </div>
+          <div className="location-grid">
+            <div className="reveal-left">
+              <div className="proximity-box">
+                <h4 className="proximity-title">Our Proximity</h4>
+                <div className="prox-items">
+                  <div className="prox-item"><span className="pn">Atlantic Mall</span><span className="pd">On Premises <span className="prox-badge purple">0 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Gurunanak Chowk</span><span className="pd">Walking <span className="prox-badge teal">0 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Lifecare Hospital</span><span className="pd">Nearby <span className="prox-badge green">0.1 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Oxysen Zone</span><span className="pd">Nearby <span className="prox-badge green">0.2 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Luxury Hotel</span><span className="pd">5 min <span className="prox-badge orange">1 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Railway Zonal Office</span><span className="pd">5 min <span className="prox-badge orange">1 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Budhwari Market</span><span className="pd">5 min <span className="prox-badge orange">1 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Railway Station</span><span className="pd">8 min <span className="prox-badge blue">1.2 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Affiliated College &amp; School</span><span className="pd">10 min <span className="prox-badge blue">2 km</span></span></div>
+                  <div className="prox-item"><span className="pn">Apollo Hospital</span><span className="pd">12 min <span className="prox-badge blue">2.5 km</span></span></div>
+                </div>
+              </div>
+            </div>
+            <div className="reveal-right">
+              <div className="map-wrap">
+                <iframe src="https://maps.google.com/maps?q=Torwa,Bilaspur,Chhattisgarh&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="500" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              </div>
+              <div className="map-address"><span className="addr-icon">📍</span><div className="addr-text"><strong>Site Address</strong>Gurunanak Chowk, Main Road Torwa, Bilaspur (CG) 495001</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div className="container">
+          <div className="contact-layout">
+            <div className="contact-info reveal-left">
+              <p className="section-label">Get In Touch</p>
+              <h2 className="section-title" style={{ color: "white" }}>Book Your<br /><em style={{ color: "var(--gold-light)" }}>Dream Home</em></h2>
+              <div className="divider" style={{ background: "linear-gradient(90deg,var(--gold-light),transparent)" }} />
+              <p className="contact-body">Atlantic Imperial is created with one fundamental thought: creating an environment of happiness for nurturing happy lives. Here you will find warmth, laughter, calmness, freedom, and a sense of security.</p>
+              <div className="contact-detail"><div className="cd-icon">📞</div><div className="cd-text"><div className="cd-label">Booking Contacts</div><div className="cd-val">882 777 1847 | 882 777 1849</div></div></div>
+              <div className="contact-detail"><div className="cd-icon">📍</div><div className="cd-text"><div className="cd-label">Office Address</div><div className="cd-val">Main Road Torwa, Bilaspur (CG) 495001</div></div></div>
+              <div className="contact-detail"><div className="cd-icon">🏛️</div><div className="cd-text"><div className="cd-label">Developer</div><div className="cd-val">Diwan Construction (A Vidhani Group Venture)</div></div></div>
+              <div className="contact-detail"><div className="cd-icon">📋</div><div className="cd-text"><div className="cd-label">RERA Registration</div><div className="cd-val">PCGRERA200923001676</div></div></div>
+              <div className="contact-detail"><div className="cd-icon">🏗️</div><div className="cd-text"><div className="cd-label">Architect</div><div className="cd-val">Abhishek Shrivastava &amp; Associates<br /><small>in collaboration with Design World (PUNE)</small></div></div></div>
+            </div>
+            <div className="contact-form-wrap reveal-right">
+              <div className="form-header"><p className="form-eyebrow">Enquiry Form</p><p className="form-title">Schedule a Site Visit</p></div>
+              <form id="enquiryForm" noValidate onSubmit={handleEnquiry}>
+                <div className="form-row">
+                  <div className="form-group"><label htmlFor="fname">Full Name</label><input type="text" id="fname" placeholder="Your full name" required value={formValues.name} onChange={(event) => setFormValues({ ...formValues, name: event.target.value })} /></div>
+                  <div className="form-group"><label htmlFor="fphone">Phone Number</label><input type="tel" id="fphone" placeholder="+91 XXXXXXXXXX" required value={formValues.phone} onChange={(event) => setFormValues({ ...formValues, phone: event.target.value })} /></div>
+                </div>
+                <div className="form-group"><label htmlFor="femail">Email Address</label><input type="email" id="femail" placeholder="your@email.com" value={formValues.email} onChange={(event) => setFormValues({ ...formValues, email: event.target.value })} /></div>
+                <div className="form-row">
+                  <div className="form-group"><label htmlFor="ftype">Unit Type</label><select id="ftype" value={formValues.unit} onChange={(event) => setFormValues({ ...formValues, unit: event.target.value })}><option value="">Select unit type</option><option>2 BHK (972.4 Sq.ft)</option><option>3 BHK (1230 Sq.ft)</option><option>4 BHK (1436.4 Sq.ft)</option></select></div>
+                  <div className="form-group"><label htmlFor="fvisit">Preferred Visit Date</label><input type="date" id="fvisit" value={formValues.visit} onChange={(event) => setFormValues({ ...formValues, visit: event.target.value })} /></div>
+                </div>
+                <div className="form-group"><label htmlFor="fmsg">Message (Optional)</label><textarea id="fmsg" placeholder="Any specific requirements or questions..." value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></div>
+                <button type="submit" className={`btn-submit${formState === "sent" ? " success" : ""}`} id="submitBtn" disabled={formState !== "idle"}>{formState === "sending" ? "Sending…" : formState === "sent" ? "✓ Enquiry Sent — We will contact you shortly!" : "Send Enquiry →"}</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="footer-inner">
+          <div className="footer-logo"><span>Atlantic</span> Imperial</div>
+          <p className="footer-tagline">Step into your dream community</p>
+          <ul className="footer-nav">
+            <li><a href="#about">About</a></li><li><a href="#floorplans">Floor Plans</a></li><li><a href="#amenities">Amenities</a></li>
+            <li><a href="#specs">Specifications</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li>
+          </ul>
+          <div className="footer-sep" />
+          <p className="footer-rera">RERA: <strong>PCGRERA200923001676</strong> &nbsp;|&nbsp; A Project by <strong>Diwan Construction (A Vidhani Group Venture)</strong></p>
+          <p className="footer-disclaimer">This brochure is purely a conceptual presentation and not a legal offering. The promoters reserve the right to alter or make changes in the elevation, plans and specifications as deemed fit. All units are unfurnished. Images are for illustrative purposes only.</p>
+          <p className="footer-copy">© 2024 Atlantic Imperial · Diwan Construction. All rights reserved.</p>
+        </div>
+      </footer>
+
+      <div className="floating-cta">
+        <a href="tel:8827771847" className="fcta-btn gold">📞 Call Now</a>
+        <a href="#contact" className="fcta-btn">Book Visit</a>
+      </div>
+
+      {lightboxImage && (
+        <div className="lightbox open" id="lightbox" onClick={() => setLightboxImage(null)}>
+          <button type="button" className="lb-close" id="lbClose" onClick={() => setLightboxImage(null)}>✕</button>
+          <img className="lb-img" id="lbImg" src={lightboxImage} alt="Gallery Image" onClick={(event) => event.stopPropagation()} />
+        </div>
+      )}
+    </>
+  );
+}
