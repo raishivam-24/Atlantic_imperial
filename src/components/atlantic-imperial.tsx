@@ -146,7 +146,7 @@ export function AtlanticImperial() {
         <div className="container">
           <div className="about-grid">
             <div className="about-img-col reveal-left">
-              <div className="director-img-wrap">
+              <div className="about-img-wrap">
                 <img src="/images/director.jpg" alt="Mr. Manish Vidhani, Director" className="about-img-main" />
               </div>
             </div>
