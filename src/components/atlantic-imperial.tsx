@@ -57,7 +57,23 @@ export function AtlanticImperial() {
     return !open;
   });
   const switchView = (flat: string, view: "2d" | "3d") => setActiveViews((current) => ({ ...current, [flat]: view }));
-  const handleEmailEnquiry = () => {\n    if (!formValues.name.trim() || !formValues.phone.trim()) return;\n    const subject = encodeURIComponent("Atlantic Imperial Property Enquiry");\n    const body = encodeURIComponent([\n      "Atlantic Imperial Website Enquiry",\n      `Name: ${formValues.name.trim()}`,\n      `Phone: ${formValues.phone.trim()}`,\n      `Email: ${formValues.email.trim() || "Not provided"}`,\n      `Property interest: ${formValues.property || "Not selected"}`,\n      `Unit / space type: ${formValues.unit || "Not selected"}`,\n      `Preferred visit date: ${formValues.visit || "Not selected"}`,\n      `Message: ${formValues.message.trim() || "None"}`,\n    ].join("\\n"));\n    window.location.href = `mailto:Diwanconstruction52@gmail.com?subject=${subject}&body=${body}`;\n  };\n\n  const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleEmailEnquiry = () => {
+    if (!formValues.name.trim() || !formValues.phone.trim()) return;
+    const subject = encodeURIComponent("Atlantic Imperial Property Enquiry");
+    const body = encodeURIComponent([
+      "Atlantic Imperial Website Enquiry",
+      `Name: ${formValues.name.trim()}`,
+      `Phone: ${formValues.phone.trim()}`,
+      `Email: ${formValues.email.trim() || "Not provided"}`,
+      `Property interest: ${formValues.property || "Not selected"}`,
+      `Unit / space type: ${formValues.unit || "Not selected"}`,
+      `Preferred visit date: ${formValues.visit || "Not selected"}`,
+      `Message: ${formValues.message.trim() || "None"}`,
+    ].join("\n"));
+    window.location.href = `mailto:Diwanconstruction52@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!formValues.name.trim() || !formValues.phone.trim()) return;
     const enquiry = [
