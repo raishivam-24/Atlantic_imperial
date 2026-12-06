@@ -57,22 +57,6 @@ export function AtlanticImperial() {
     return !open;
   });
   const switchView = (flat: string, view: "2d" | "3d") => setActiveViews((current) => ({ ...current, [flat]: view }));
-  const handleEmailEnquiry = () => {
-    if (!formValues.name.trim() || !formValues.phone.trim()) return;
-    const subject = encodeURIComponent("Atlantic Imperial Property Enquiry");
-    const body = encodeURIComponent([
-      "Atlantic Imperial Website Enquiry",
-      `Name: ${formValues.name.trim()}`,
-      `Phone: ${formValues.phone.trim()}`,
-      `Email: ${formValues.email.trim() || "Not provided"}`,
-      `Property interest: ${formValues.property || "Not selected"}`,
-      `Unit / space type: ${formValues.unit || "Not selected"}`,
-      `Preferred visit date: ${formValues.visit || "Not selected"}`,
-      `Message: ${formValues.message.trim() || "None"}`,
-    ].join("\n"));
-    window.location.href = `mailto:Diwanconstruction52@gmail.com?subject=${subject}&body=${body}`;
-  };
-
   const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!formValues.name.trim() || !formValues.phone.trim()) return;
@@ -81,7 +65,8 @@ export function AtlanticImperial() {
       `Name: ${formValues.name.trim()}`,
       `Phone: ${formValues.phone.trim()}`,
       `Email: ${formValues.email.trim() || "Not provided"}`,
-      `Property interest: ${formValues.property || "Not selected"}`,\n      `Unit / space type: ${formValues.unit || "Not selected"}`,
+      `Property interest: ${formValues.property || "Not selected"}`,
+      `Unit / space type: ${formValues.unit || "Not selected"}`,
       `Preferred visit date: ${formValues.visit || "Not selected"}`,
       `Message: ${formValues.message.trim() || "None"}`,
     ].join("\\n");
@@ -459,7 +444,7 @@ export function AtlanticImperial() {
                   <div className="form-group"><label htmlFor="fvisit">Preferred Visit Date</label><input type="date" id="fvisit" value={formValues.visit} onChange={(event) => setFormValues({ ...formValues, visit: event.target.value })} /></div>
                 </div>
                 <div className="form-group"><label htmlFor="fmsg">Message (Optional)</label><textarea id="fmsg" placeholder="Any specific requirements or questions..." value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></div>
-                <button type="submit" className="btn-submit" id="submitBtn">Send Enquiry via WhatsApp →</button>\n                <button type="button" className="btn-submit" style={{ marginTop: 12, background: "transparent", color: "var(--green-dark)", border: "1px solid var(--green-dark)" }} onClick={handleEmailEnquiry}>Send Enquiry via Email →</button>
+                <button type="submit" className="btn-submit" id="submitBtn">Send Enquiry via WhatsApp →</button>\n                
               </form>
             </div>
           </div>
@@ -477,6 +462,7 @@ export function AtlanticImperial() {
           <div className="footer-sep" />
           <p className="footer-rera">RERA: <strong>PCGRERA200923001676</strong> &nbsp;|&nbsp; A Project by <strong>Diwan Construction (A Vidhani Group Venture)</strong></p>
           <p className="footer-disclaimer">This brochure is purely a conceptual presentation and not a legal offering. The promoters reserve the right to alter or make changes in the elevation, plans and specifications as deemed fit. All units are unfurnished. Images are for illustrative purposes only.</p>
+          <p className="footer-copy"><a href="mailto:Diwanconstruction52@gmail.com">Diwanconstruction52@gmail.com</a></p>
           <p className="footer-copy">© 2024 Atlantic Imperial · Diwan Construction. All rights reserved.</p>
         </div>
       </footer>
