@@ -124,18 +124,17 @@ export function AtlanticImperial() {
         <div className="container">
           <div className="about-grid">
             <div className="about-text-col reveal-left">
-              <p className="section-label">About the Director</p>
-              <h2 className="section-title">Mr. Manish Vidhani<br /><em>Leadership with Vision</em></h2>
+              <p className="section-label">About Vidhani Group</p>
+              <h2 className="section-title">A Legacy of Business.<br /><em>A Vision for Bilaspur.</em></h2>
               <div className="divider" />
-              <p className="section-body">Mr. Manish Vidhani is a dynamic, forward-thinking business leader with a vision for the future. Involved in multiple businesses, he brings extensive experience in building-material manufacturing and transportation.</p>
-              <p className="section-body" style={{ marginTop: 16 }}>His vision for the real estate business is futuristic, modern and passionate, with a focus on delivering unique, meaningful experiences.</p>
-              <p className="section-body" style={{ marginTop: 16 }}>Drawing on his broad business experience, he has led the operational functions of the Atlantic Imperial project as well as other family businesses.</p>
-              <p className="about-highlight">A forward-looking vision, shaped by experience and a commitment to meaningful development.</p>
+              <p className="section-body">Vidhani Group is one of the renowned and pioneering business families in Bilaspur, with interests across multiple businesses. Building on this legacy, the group now presents Atlantic Imperial.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>Atlantic Imperial is Bilaspur’s first mixed-development commercial-cum-residential project, bringing together luxurious lifestyle apartments and the connected Atlantic Mall.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>Situated in the heart of the city at Gurunanak Chowk, Torwa, Bilaspur, the project brings residential living and commercial opportunities together at a prominent city location.</p>
               <a href="#contact" className="btn-primary">Enquire Now</a>
             </div>
             <div className="about-img-col reveal-right">
               <div className="about-img-wrap">
-                <img src="/images/director.jpg" alt="Mr. Manish Vidhani, Director" className="about-img-main" />
+                <img src="/images/hero.jpg" alt="Atlantic Imperial mixed-use development in Bilaspur" className="about-img-main" />
               </div>
             </div>
           </div>
