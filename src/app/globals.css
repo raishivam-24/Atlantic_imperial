@@ -1399,8 +1399,8 @@ footer {
 }
 .project-film-video {
   display: block;
-  width: min(100%, 680px);
-  aspect-ratio: 850 / 478;
+  width: min(100%, 420px);
+  aspect-ratio: 478 / 850;
   height: auto;
   object-fit: contain;
   background: #111;
@@ -1414,7 +1414,7 @@ footer {
     gap: 32px;
   }
   .project-film-copy .section-body { margin-bottom: 22px; }
-  .project-film-video { width: min(100%, 520px); }
+  .project-film-video { width: min(100%, 390px); }
 }
 @media (max-width: 480px) {
   .project-film-section { padding: 56px 0; }
