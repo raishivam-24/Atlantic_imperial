@@ -161,7 +161,25 @@ export function AtlanticImperial() {
         </div>
       </section>
 
-      <div className="split-section reveal">
+      <section id="project-film" className="project-film-section">
+        <div className="container project-film-grid">
+          <div className="project-film-copy reveal-left">
+            <p className="section-label">Discover Atlantic Imperial</p>
+            <h2 className="section-title">Experience the<br /><em>Atlantic Imperial Lifestyle</em></h2>
+            <div className="divider" />
+            <p className="section-body">Explore the vision behind Bilaspur’s landmark mixed-development destination. From premium residences and Atlantic Mall to lifestyle spaces, fitness and leisure amenities, discover the many experiences brought together at Atlantic Imperial.</p>
+            <a href="#contact" className="btn-primary">Enquire Now</a>
+          </div>
+          <div className="project-film-media reveal-right">
+            <video className="project-film-video" controls playsInline preload="metadata" poster="/images/hero.jpg" aria-label="Atlantic Imperial project presentation video">
+              <source src="/videos/atlantic-imperial-project.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </section>
+
+            <div className="split-section reveal">
         <div className="split-img"><img src="/images/Front_View2.jpeg" alt="Atlantic Imperial Aerial View" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
         <div className="split-content dark">
           <p className="section-label">The Vision</p>
