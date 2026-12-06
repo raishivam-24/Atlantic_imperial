@@ -123,14 +123,7 @@ export function AtlanticImperial() {
       <section id="about">
         <div className="container">
           <div className="about-grid">
-            <div className="about-img-col reveal-left">
-              <div className="about-img-wrap">
-                <img src="/images/director.jpg" alt="Director of the Vidhani Group" className="about-img-main" />
-                <div className="about-floater"><div className="f-label">A Vidhani Group Venture</div><div className="f-val">Bilaspur</div></div>
-                <div className="about-badge"><span className="about-badge-num">Since</span><span className="about-badge-label">Legacy</span></div>
-              </div>
-            </div>
-            <div className="about-text-col reveal-right">
+            <div className="about-text-col reveal-left">
               <p className="section-label">About Vidhani Group</p>
               <h2 className="section-title">A Legacy of Enterprise,<br /><em>A Vision for Bilaspur</em></h2>
               <div className="divider" />
@@ -140,9 +133,16 @@ export function AtlanticImperial() {
               <p className="about-highlight">Atlantic Imperial — bringing business, lifestyle and modern living together in the heart of Bilaspur.</p>
               <a href="#contact" className="btn-primary">Schedule a Visit</a>
             </div>
+            <div className="about-img-col reveal-right">
+              <div className="about-img-wrap">
+                <img src="/images/hero.jpg" alt="Atlantic Imperial project" className="about-img-main" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+
 
       <div className="split-section reveal">
         <div className="split-img"><img src="/images/Front_View2.jpeg" alt="Atlantic Imperial Aerial View" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
