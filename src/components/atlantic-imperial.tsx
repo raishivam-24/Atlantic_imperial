@@ -171,7 +171,7 @@ export function AtlanticImperial() {
             <a href="#contact" className="btn-primary">Enquire Now</a>
           </div>
           <div className="project-film-media reveal-right">
-            <video className="project-film-video" controls playsInline preload="metadata" poster="/images/hero.jpg" aria-label="Atlantic Imperial project presentation video">
+            <video className="project-film-video" controls playsInline preload="metadata" aria-label="Atlantic Imperial project presentation video">
               <source src="/videos/atlantic-imperial-project.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
