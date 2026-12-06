@@ -7,7 +7,7 @@ export function AtlanticImperial() {
   const [activeViews, setActiveViews] = useState<Record<string, "2d" | "3d">>({ "4bhk": "2d", "3bhk": "2d", "2bhk": "2d" });
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-    const [formValues, setFormValues] = useState({ name: "", phone: "", email: "", unit: "", visit: "", message: "" });
+    const [formValues, setFormValues] = useState({ name: "", phone: "", email: "", property: "", unit: "", visit: "", message: "" });
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -57,7 +57,7 @@ export function AtlanticImperial() {
     return !open;
   });
   const switchView = (flat: string, view: "2d" | "3d") => setActiveViews((current) => ({ ...current, [flat]: view }));
-  const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleEmailEnquiry = () => {\n    if (!formValues.name.trim() || !formValues.phone.trim()) return;\n    const subject = encodeURIComponent("Atlantic Imperial Property Enquiry");\n    const body = encodeURIComponent([\n      "Atlantic Imperial Website Enquiry",\n      `Name: ${formValues.name.trim()}`,\n      `Phone: ${formValues.phone.trim()}`,\n      `Email: ${formValues.email.trim() || "Not provided"}`,\n      `Property interest: ${formValues.property || "Not selected"}`,\n      `Unit / space type: ${formValues.unit || "Not selected"}`,\n      `Preferred visit date: ${formValues.visit || "Not selected"}`,\n      `Message: ${formValues.message.trim() || "None"}`,\n    ].join("\\n"));\n    window.location.href = `mailto:Diwanconstruction52@gmail.com?subject=${subject}&body=${body}`;\n  };\n\n  const handleEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!formValues.name.trim() || !formValues.phone.trim()) return;
     const enquiry = [
@@ -65,7 +65,7 @@ export function AtlanticImperial() {
       `Name: ${formValues.name.trim()}`,
       `Phone: ${formValues.phone.trim()}`,
       `Email: ${formValues.email.trim() || "Not provided"}`,
-      `Unit: ${formValues.unit || "Not selected"}`,
+      `Property interest: ${formValues.property || "Not selected"}`,\n      `Unit / space type: ${formValues.unit || "Not selected"}`,
       `Preferred visit date: ${formValues.visit || "Not selected"}`,
       `Message: ${formValues.message.trim() || "None"}`,
     ].join("\\n");
@@ -421,17 +421,17 @@ export function AtlanticImperial() {
           <div className="contact-layout">
             <div className="contact-info reveal-left">
               <p className="section-label">Get In Touch</p>
-              <h2 className="section-title" style={{ color: "white" }}>Book Your<br /><em style={{ color: "var(--gold-light)" }}>Dream Home</em></h2>
+              <h2 className="section-title" style={{ color: "white" }}>Book Your<br /><em style={{ color: "var(--gold-light)" }}>Property</em></h2>
               <div className="divider" style={{ background: "linear-gradient(90deg,var(--gold-light),transparent)" }} />
               <p className="contact-body">Atlantic Imperial is created with one fundamental thought: creating an environment of happiness for nurturing happy lives. Here you will find warmth, laughter, calmness, freedom, and a sense of security.</p>
               <div className="contact-detail"><div className="cd-icon">📞</div><div className="cd-text"><div className="cd-label">Booking Contacts</div><div className="cd-val">882 777 1847 | 882 777 1849</div></div></div>
-              <div className="contact-detail"><div className="cd-icon">📍</div><div className="cd-text"><div className="cd-label">Office Address</div><div className="cd-val">Main Road Torwa, Bilaspur (CG) 495001</div></div></div>
+              <div className="contact-detail"><div className="cd-icon">✉️</div><div className="cd-text"><div className="cd-label">Email</div><div className="cd-val"><a href="mailto:Diwanconstruction52@gmail.com">Diwanconstruction52@gmail.com</a></div></div></div>\n              <div className="contact-detail"><div className="cd-icon">📍</div><div className="cd-text"><div className="cd-label">Office Address</div><div className="cd-val">Main Road Torwa, Bilaspur (CG) 495001</div></div></div>
               <div className="contact-detail"><div className="cd-icon">🏛️</div><div className="cd-text"><div className="cd-label">Developer</div><div className="cd-val">Diwan Construction (A Vidhani Group Venture)</div></div></div>
               <div className="contact-detail"><div className="cd-icon">📋</div><div className="cd-text"><div className="cd-label">RERA Registration</div><div className="cd-val">PCGRERA200923001676</div></div></div>
               <div className="contact-detail"><div className="cd-icon">🏗️</div><div className="cd-text"><div className="cd-label">Architect</div><div className="cd-val">Abhishek Shrivastava &amp; Associates<br /><small>in collaboration with Design World (PUNE)</small></div></div></div>
             </div>
             <div className="contact-form-wrap reveal-right">
-              <div className="form-header"><p className="form-eyebrow">Enquiry Form</p><p className="form-title">Schedule a Site Visit</p></div>
+              <div className="form-header"><p className="form-eyebrow">Enquiry Form</p><p className="form-title">Book a Flat or Mall Space</p></div>
               <form id="enquiryForm" noValidate onSubmit={handleEnquiry}>
                 <div className="form-row">
                   <div className="form-group"><label htmlFor="fname">Full Name</label><input type="text" id="fname" placeholder="Your full name" required value={formValues.name} onChange={(event) => setFormValues({ ...formValues, name: event.target.value })} /></div>
@@ -439,11 +439,11 @@ export function AtlanticImperial() {
                 </div>
                 <div className="form-group"><label htmlFor="femail">Email Address</label><input type="email" id="femail" placeholder="your@email.com" value={formValues.email} onChange={(event) => setFormValues({ ...formValues, email: event.target.value })} /></div>
                 <div className="form-row">
-                  <div className="form-group"><label htmlFor="ftype">Unit Type</label><select id="ftype" value={formValues.unit} onChange={(event) => setFormValues({ ...formValues, unit: event.target.value })}><option value="">Select unit type</option><option>2 BHK (972.4 Sq.ft)</option><option>3 BHK (1230 Sq.ft)</option><option>4 BHK (1436.4 Sq.ft)</option></select></div>
+                  <div className="form-group"><label htmlFor="fproperty">Interested In</label><select id="fproperty" required value={formValues.property} onChange={(event) => setFormValues({ ...formValues, property: event.target.value, unit: "" })}><option value="">Select property type</option><option value="Residential Flat">Residential Flat</option><option value="Commercial Mall Space">Commercial Mall Space</option></select></div>\n                  <div className="form-group"><label htmlFor="ftype">Flat / Mall Space Type</label><select id="ftype" disabled={!formValues.property} value={formValues.unit} onChange={(event) => setFormValues({ ...formValues, unit: event.target.value })}><option value="">Select {formValues.property === "Residential Flat" ? "flat type" : formValues.property === "Commercial Mall Space" ? "mall space" : "property type first"}</option>{formValues.property === "Residential Flat" ? <><option>2 BHK (972.4 Sq.ft)</option><option>3 BHK (1230 Sq.ft)</option><option>4 BHK (1436.4 Sq.ft)</option></> : formValues.property === "Commercial Mall Space" ? <><option>Retail / Premium Showroom</option><option>Supermarket / Grocery Store</option><option>Office Space</option><option>Restaurant / Dining</option><option>Gym &amp; Fitness Centre</option><option>Multiplex Theatre</option><option>Lounge &amp; Club</option></> : null}</select></div>
                   <div className="form-group"><label htmlFor="fvisit">Preferred Visit Date</label><input type="date" id="fvisit" value={formValues.visit} onChange={(event) => setFormValues({ ...formValues, visit: event.target.value })} /></div>
                 </div>
                 <div className="form-group"><label htmlFor="fmsg">Message (Optional)</label><textarea id="fmsg" placeholder="Any specific requirements or questions..." value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></div>
-                <button type="submit" className="btn-submit" id="submitBtn">Send Enquiry via WhatsApp →</button>
+                <button type="submit" className="btn-submit" id="submitBtn">Send Enquiry via WhatsApp →</button>\n                <button type="button" className="btn-submit" style={{ marginTop: 12, background: "transparent", color: "var(--green-dark)", border: "1px solid var(--green-dark)" }} onClick={handleEmailEnquiry}>Send Enquiry via Email →</button>
               </form>
             </div>
           </div>
