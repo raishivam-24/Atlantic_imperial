@@ -124,18 +124,18 @@ export function AtlanticImperial() {
         <div className="container">
           <div className="about-grid">
             <div className="about-text-col reveal-left">
-              <p className="section-label">About Vidhani Group</p>
-              <h2 className="section-title">A Legacy of Enterprise,<br /><em>A Vision for Bilaspur</em></h2>
+              <p className="section-label">About the Director</p>
+              <h2 className="section-title">Mr. Manish Vidhani<br /><em>Leadership with Vision</em></h2>
               <div className="divider" />
-              <p className="section-body">The Vidhani Group is one of Bilaspur’s renowned and pioneering business families, with a diverse presence across multiple businesses. Building on this entrepreneurial legacy, the group now brings its vision to real estate with Atlantic Imperial.</p>
-              <p className="section-body" style={{ marginTop: 16 }}>Introduced as Bilaspur’s first mixed-development commercial-cum-residential project, Atlantic Imperial brings together the tallest and most luxurious lifestyle apartments at Imperial Towers with the connected Atlantic Mall — a destination for business, shopping and everyday experiences.</p>
-              <p className="section-body" style={{ marginTop: 16 }}>Located at Guru Nanak Chowk, Torwa, in the heart of Bilaspur, the project combines premium residential living with connected commercial opportunities. Its residential offering includes thoughtfully designed 2, 3 and 4 BHK homes alongside lifestyle amenities.</p>
-              <p className="about-highlight">Atlantic Imperial — bringing business, lifestyle and modern living together in the heart of Bilaspur.</p>
-              <a href="#contact" className="btn-primary">Schedule a Visit</a>
+              <p className="section-body">Mr. Manish Vidhani is a dynamic, forward-thinking business leader with a vision for the future. Involved in multiple businesses, he brings extensive experience in building-material manufacturing and transportation.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>His vision for the real estate business is futuristic, modern and passionate, with a focus on delivering unique, meaningful experiences.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>Drawing on his broad business experience, he has led the operational functions of the Atlantic Imperial project as well as other family businesses.</p>
+              <p className="about-highlight">A forward-looking vision, shaped by experience and a commitment to meaningful development.</p>
+              <a href="#contact" className="btn-primary">Enquire Now</a>
             </div>
             <div className="about-img-col reveal-right">
               <div className="about-img-wrap">
-                <img src="/images/hero.jpg" alt="Atlantic Imperial project" className="about-img-main" />
+                <img src="/images/director.jpg" alt="Mr. Manish Vidhani, Director" className="about-img-main" />
               </div>
             </div>
           </div>
