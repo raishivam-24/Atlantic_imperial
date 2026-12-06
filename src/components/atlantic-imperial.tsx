@@ -142,7 +142,25 @@ export function AtlanticImperial() {
         </div>
       </section>
 
-
+      <section id="director" className="director-section">
+        <div className="container">
+          <div className="about-grid">
+            <div className="about-img-col reveal-left">
+              <div className="director-img-wrap">
+                <img src="/images/director.jpg" alt="Mr. Manish Vidhani, Director" className="about-img-main" />
+              </div>
+            </div>
+            <div className="about-text-col reveal-right">
+              <p className="section-label">About the Director</p>
+              <h2 className="section-title">Mr. Manish Vidhani<br /><em>Leadership &amp; Vision</em></h2>
+              <div className="divider" />
+              <p className="section-body">Mr. Manish Vidhani is a dynamic, forward-thinking leader with a vision for the future. He is involved in multiple businesses and brings extensive experience in building-material manufacturing and transportation.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>His vision for the real estate business is futuristic, modern and driven by a passion for delivering unique, meaningful experiences.</p>
+              <p className="section-body" style={{ marginTop: 16 }}>He has led the operational functions of the Atlantic Imperial project while also contributing to the management of the family’s other businesses.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="split-section reveal">
         <div className="split-img"><img src="/images/Front_View2.jpeg" alt="Atlantic Imperial Aerial View" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
